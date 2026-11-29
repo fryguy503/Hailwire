@@ -10,7 +10,8 @@ permissions:
 
 env:
   HAILSTONE_SDK_REVISION: 3ddd5c61c89429efedc9c8b2a4c3cc404b731834
-  HAILWIRE_VERSION: 0.1.0
+  HAILSTONE_PACKAGER_REVISION: 61b70de5c2bdb04da193ef503e0a07f37722c696
+  HAILWIRE_VERSION: 0.1.1
 
 jobs:
   relay:
@@ -99,9 +100,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: projecthailstone/hailstone-client
-          ref: ${{ env.HAILSTONE_SDK_REVISION }}
+          ref: ${{ env.HAILSTONE_PACKAGER_REVISION }}
           path: sdk-source
           persist-credentials: false
+          sparse-checkout: tools/make_addon.py
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           pattern: hailwire-stage-*
@@ -112,6 +115,7 @@ jobs:
           --name hailwire --kind plugin --version "$HAILWIRE_VERSION" --min-client 0.7.2-beta
           --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.'
           --caps read,commands,events,ui,net
+          --required-tlos none --suggested-tlos none
           --platform windows-x64=platforms/hailwire-stage-windows-x64
           --platform linux-x64=platforms/hailwire-stage-linux-x64
           --platform macos-arm64=platforms/hailwire-stage-macos-arm64

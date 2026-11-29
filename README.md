@@ -71,7 +71,7 @@ node --test relay/test/relay.test.mjs
 Omit `-A x64` with single-architecture generators like Ninja. The staged plug-in is in `stage/hailwire`. For a Hailstone add-on ZIP and manifest, run the client’s packaging tool against that folder.
 
 ```powershell
-python ../hailstone-client/tools/make_addon.py --name hailwire --kind plugin --version 0.1.0 --min-client 0.7.2-beta --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.' --caps read,commands,events,ui,net --platform windows-x64=stage/hailwire --out release
+python ../hailstone-client/tools/make_addon.py --name hailwire --kind plugin --version 0.1.1 --min-client 0.7.2-beta --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.' --caps read,commands,events,ui,net --required-tlos none --suggested-tlos none --platform windows-x64=stage/hailwire --out release
 ```
 
 CI builds Windows x64, Linux x64, and macOS arm64 add-on packages. Set the `HAILWIRE_RELAY_URL` Actions variable to include your relay address in those builds. Keep `hailstone-addon.txt` and the ZIPs it references together in the repository root when publishing from `main`. A GitHub release can serve the same files as release assets. Sign the manifest with your Hailstone add-on signing key for clients configured to require signatures.
