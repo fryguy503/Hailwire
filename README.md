@@ -2,6 +2,8 @@
 
 Hailwire sends incoming EverQuest tells from Hailstone to a private Discord bot DM. Each message shows the sender, receiving character, game server, and time. If you box, tells from all your enabled characters arrive in the same DM thread with the receiving character on each message.
 
+The Modern and Gamepad panels use Hailstone's `hs.Plugin` interface. Update to 0.1.2 or later on clients that have removed the old `eq` global.
+
 ## Set up Hailwire in game
 
 1. Open **Add-ons** in Hailstone 0.7.2-beta or newer. Under **Install from a link**, enter `fryguy503/Hailwire`, select **Look**, then install Hailwire. For a local build, copy the staged `hailwire` folder into `plugins/` in your Hailstone player-data folder. Keep the `ui/` folder beside the plugin library.
@@ -71,7 +73,7 @@ node --test relay/test/relay.test.mjs
 Omit `-A x64` with single-architecture generators like Ninja. The staged plug-in is in `stage/hailwire`. For a Hailstone add-on ZIP and manifest, run the client’s packaging tool against that folder.
 
 ```powershell
-python ../hailstone-client/tools/make_addon.py --name hailwire --kind plugin --version 0.1.1 --min-client 0.7.2-beta --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.' --caps read,commands,events,ui,net --required-tlos none --suggested-tlos none --platform windows-x64=stage/hailwire --out release
+python ../hailstone-client/tools/make_addon.py --name hailwire --kind plugin --version 0.1.2 --min-client 0.7.2-beta --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.' --caps read,commands,events,ui,net --required-tlos none --suggested-tlos none --platform windows-x64=stage/hailwire --out release
 ```
 
 CI builds Windows x64, Linux x64, and macOS arm64 add-on packages. Set the `HAILWIRE_RELAY_URL` Actions variable to include your relay address in those builds. Keep `hailstone-addon.txt` and the ZIPs it references together in the repository root when publishing from `main`. A GitHub release can serve the same files as release assets. Sign the manifest with your Hailstone add-on signing key for clients configured to require signatures.

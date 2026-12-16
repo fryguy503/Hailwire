@@ -111,7 +111,7 @@ local function connected(p, s, muted)
 end
 
 ui.window("Hailwire", function()
-  local p = eq.Plugin("hailwire")
+  local p = hs.Plugin("hailwire")
   if not p then return end
   local s = p.state()
   if not s then

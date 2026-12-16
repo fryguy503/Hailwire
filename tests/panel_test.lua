@@ -31,7 +31,7 @@ local function exercise(pack)
     Spacing = ignore, Separator = ignore, SameLine = ignore, SetNextItemWidth = ignore,
     BeginDisabled = ignore, EndDisabled = ignore, PushTextWrapPos = ignore, PopTextWrapPos = ignore,
   }
-  eq = {Plugin = function(name)
+  hs = {Plugin = function(name)
     assert(name == "hailwire")
     return {
       state = function() return state end,
@@ -41,6 +41,11 @@ local function exercise(pack)
 
   dofile("ui/" .. pack .. "/hailwire.lua")
   assert(draw)
+  local provider = hs.Plugin
+  hs.Plugin = function() return nil end
+  draw()
+  assert(not last_action, "The panel should wait until Hailwire is loaded")
+  hs.Plugin = provider
   draw()
   assert(not last_action)
   next_button, relay_input = "Save address", "https://relay.example.com"
