@@ -1,13 +1,15 @@
 hailstone-addon 1
 name hailwire
 kind plugin
-version 0.1.1
+version 0.1.2
 min_client 0.7.2-beta
 author Fryguy
 description Forward incoming EverQuest tells to your Discord DMs.
 caps read,commands,events,ui,net
 required_tlos none
 suggested_tlos none
-package windows-x64 231021 f54a613c8aa2ef9d21473fff92ffc7e6ee1f5d9b0c902f96f9819517da4d76ac hailwire-0.1.1-windows-x64.zip
-package linux-x64 121722 61e3f671f0d44b6292cbf9bd98b5cfdb7638a190d8d40bab114b053747475fed hailwire-0.1.1-linux-x64.zip
-package macos-arm64 103017 33543edc91adede1e880f816c39bfc678969c535585a7b6c7dc6002641ca02dd hailwire-0.1.1-macos-arm64.zip
+package windows-x64 231021 7b96b00414dd25c5d3f5f033dae6b7b673cf409acae71503463a6880c76545a8 https://github.com/fryguy503/Hailwire/releases/download/v0.1.2/hailwire-0.1.2-windows-x64.zip
+package linux-x64 121722 c09c1643628adff06847a17790659f0018177fe0ee48390093ae2b121a20426f https://github.com/fryguy503/Hailwire/releases/download/v0.1.2/hailwire-0.1.2-linux-x64.zip
+package macos-arm64 103017 eb8c8fd7f0bea8f07765e02b6598ed037f3f64cbd3dc93ddbebf8dc9e4a97fdb https://github.com/fryguy503/Hailwire/releases/download/v0.1.2/hailwire-0.1.2-macos-arm64.zip
+key b62e3ccd75db80ff5122f5b967c6e2731c14c1ae2feabe35fbfc4edd40318772
+signature 43acc81cf31d49e14a85be0cbfb56f8af6c51129ab0556f9a6fb2d5aa1a228b71e483e23dc93ddd90884666f6486dcdedfaedf8cfc3e52da682a019f43b57d01

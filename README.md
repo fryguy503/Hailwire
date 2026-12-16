@@ -76,6 +76,6 @@ Omit `-A x64` with single-architecture generators like Ninja. The staged plug-in
 python ../hailstone-client/tools/make_addon.py --name hailwire --kind plugin --version 0.1.2 --min-client 0.7.2-beta --author Fryguy --description 'Forward incoming EverQuest tells to your Discord DMs.' --caps read,commands,events,ui,net --required-tlos none --suggested-tlos none --platform windows-x64=stage/hailwire --out release
 ```
 
-CI builds Windows x64, Linux x64, and macOS arm64 add-on packages. Set the `HAILWIRE_RELAY_URL` Actions variable to include your relay address in those builds. Keep `hailstone-addon.txt` and the ZIPs it references together in the repository root when publishing from `main`. A GitHub release can serve the same files as release assets. Sign the manifest with your Hailstone add-on signing key for clients configured to require signatures.
+CI builds Windows x64, Linux x64, and macOS arm64 add-on packages. Set the `HAILWIRE_RELAY_URL` Actions variable to include your relay address in those builds. Publish the signed manifest and all three ZIPs together as release assets. Sign the manifest on `main` using the same key and versioned GitHub release URLs. Hailwire releases from 0.1.2 use a pinned signing identity.
 
 The released Hailstone ABI exposes formatted chat. Hailwire recognizes standard English player tell formats, including language annotations and qualified sender names. Custom or localized formats may require a parser update.
